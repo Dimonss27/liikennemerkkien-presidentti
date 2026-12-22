@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix: {voice: [harri, default], group: [1, 2]}
+      matrix: {voice: [harri], group: [3, 4]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu > log_${{ matrix.voice }}_${{ matrix.group }}.txt 2>&1 || true
           pip install chatterbox-tts piper-tts soundfile "setuptools<81" >> log_${{ matrix.voice }}_${{ matrix.group }}.txt 2>&1
       - name: Generate
-        run: python 7-nopeutta/tts/gen.py ${{ matrix.voice }} ${{ matrix.group }} 2>&1 | tr '\r' '\n' | tail -n 400 >> log_${{ matrix.voice }}_${{ matrix.group }}.txt
+        run: python 7-nopeutta/tts/gen.py ${{ matrix.voice }} ${{ matrix.group }} lines2.json 2>&1 | tr '\r' '\n' | tail -n 400 >> log_${{ matrix.voice }}_${{ matrix.group }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,7 +47,7 @@ jobs:
           mkdir -p 7-nopeutta/tts/takes
           find takes -name '*.wav' -exec cp {} 7-nopeutta/tts/takes/ \;
           find takes -name 'log_*.txt' -exec sh -c 'tail -c 6000 "$1" > "7-nopeutta/tts/takes/$(basename "$1")"' _ {} \;
-          cp check.json 7-nopeutta/tts/takes/ || true
+          cp check.json 7-nopeutta/tts/takes/check2.json || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f 7-nopeutta/tts/takes

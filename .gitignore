@@ -1,0 +1,5 @@
+7-nopeutta/voice/*.onnx*
+*.mp4
+*.tmp.mp4
+7-nopeutta/mix.wav
+7-nopeutta/stills/

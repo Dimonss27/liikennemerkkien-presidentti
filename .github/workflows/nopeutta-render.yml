@@ -1,0 +1,23 @@
+name: 7 nopeutta - full render
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: 7-nopeutta
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install playwright numpy scipy piper-tts
+      - run: python -m playwright install --with-deps chromium
+      - name: Finnish voice
+        run: python voice.py
+      - run: python render.py
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: 7-nopeutta/7_nopeutta.mp4}

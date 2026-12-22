@@ -1,0 +1,17 @@
+name: Render video
+on:
+  workflow_dispatch:
+  push:
+    paths: ['make_video.py']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install pillow
+      - run: python make_video.py merkit_presidentti.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: merkit_presidentti.mp4

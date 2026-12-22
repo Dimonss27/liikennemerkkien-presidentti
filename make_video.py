@@ -43,8 +43,8 @@ SCENES = [
      'Punainen rengas: ei saa! Ei edes vähän.'),
     (8.5, '#d5e6ff', 'SININEN YMPYRÄ\n= PAKKO!',
      'Sininen ympyrä: pakko! Ei äänestetä.'),
-    (11.5, '#dbe9f6', 'Varo. Ei saa. Pakko.\nKiitos!',
-     'Varo. Ei saa. Pakko. Kiitos!'),
+    (11.5, '#dbe9f6', 'Varo. Ei saa. Pakko.\nTimo kiittää!',
+     'Varo. Ei saa. Pakko. Timo kiittää!'),
 ]
 STARTS = [s[0] for s in SCENES]
 BANGS = [9.2, 9.9, 10.6]           # desk bangs in the "pakko" scene
@@ -125,7 +125,7 @@ def voice_clip(n, text, tmp):
     return None, None
 
 
-def build_audio(tmp):
+def build_audio(tmp, with_voice=True):
     n = SECONDS * SR
     tt = np.arange(n) / SR
 
@@ -133,6 +133,8 @@ def build_audio(tmp):
     voice = np.zeros(n, dtype=np.float32)
     used = set()
     for k, (start, _, _, text) in enumerate(SCENES, 1):
+        if not with_voice:
+            break
         clip, kind = voice_clip(k, text, tmp)
         if clip is not None:
             used.add(kind)
@@ -334,7 +336,7 @@ def desk(d, t):
         if 0 <= t - b < .2:
             shake = 10 * math.sin((t - b) * 90) * (1 - (t - b) / .2)
     d.rectangle([190, 1680 + shake, 890, H], fill='#8a5a32', outline=INK, width=10)
-    d.text((540, 1790 + shake), 'LIIKENNEMERKKIEN\nPRESIDENTTI', font=font(44),
+    d.text((540, 1790 + shake), 'PRESIDENTTI\nTIMO', font=font(56),
            fill='white', anchor='mm', align='center')
 
 
